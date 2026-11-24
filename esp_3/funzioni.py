@@ -27,9 +27,7 @@ def misura_g_pendolante(nome_file:str,lunghezza:float=0.5,sigma_l:float=0.001, s
     # 2. Legge i campioni (Sequence e Volt) e ricostruisce il tempo di ogni punto
     df = pd.read_csv(nome_file, skiprows=2, names=['Sequence', 'Volt'], usecols=[0, 1])
     df['Tempo_s'] = t_start + df['Sequence'] * dt
-    # L'incertezza sulla differenza tra due istanti campionati è sqrt(2) volte
-    # l'incertezza uniforme del singolo istante.
-    err_osc=dt/np.sqrt(6)
+    err_osc=dt/np.sqrt(12)
     # 3. Individua le finestre ignorando nuovi inizi per T_att / 10 dopo il primo rilevato
     sotto_soglia = df['Volt'] < soglia
     fronte_discesa = sotto_soglia & (~sotto_soglia.shift(1, fill_value=False))
@@ -74,6 +72,6 @@ def misura_g_pendolante(nome_file:str,lunghezza:float=0.5,sigma_l:float=0.001, s
     print(f"SDOM petiodo : {T_sdom}")
     print(f"Periodo completo medio (T): {T_medio:.4f} ± {T_err:.4f} s")
     g=4*np.pi**2*lunghezza/T_medio**2
-    g_err = g * np.sqrt((2*T_err / T_medio)**2 + (sigma_l/lunghezza)**2)
+    g_err = g * np.sqrt((T_err / T_medio)**2 + (sigma_l/lunghezza)**2) # OCCHIO
     print(f"Accelerazione di gravità stimata: g = {g:.4f} ± {g_err:.4f} m/s²")
     return {"T_medio": T_medio, "T_err": T_err, "g": g, "g_err": g_err, "num_finestre": len(finestre)}
