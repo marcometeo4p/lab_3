@@ -96,7 +96,7 @@ for nome_gruppo, files, lunghezza, soglie, colore in gruppi:
         'g_err_lunghezza': sigma_lunghezza,
         'g_err': sigma_tot,
         'chi_quadro_ridotto': (
-            chi_quadro / (len(risultati_gruppo) - 1)
+            chi_quadro / (len(risultati_validi) - 1)
             if len(risultati_validi) > 1 else float('nan')
         ),
         'colore': colore,
