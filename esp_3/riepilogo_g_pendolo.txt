@@ -1,0 +1,31 @@
+=== RIEPILOGO MISURE ===
+[l1 | l=0.853 m] mis_1.csv       | finestre: 57 | T = 1.8582 ± 0.0157 s | g = 9.7529 ± 0.0834 m/s²
+[l1 | l=0.853 m] mis_10.csv      | finestre: 13 | T = 1.8609 ± 0.0032 s | g = 9.7243 ± 0.0201 m/s²
+[l1 | l=0.853 m] mis_11.csv      | finestre:  5 | T = 1.8600 ± 0.0014 s | g = 9.7338 ± 0.0137 m/s²
+[l1 | l=0.853 m] mis_2_male.csv  | finestre: 65 | T = 1.8571 ± 0.0156 s | g = 9.7638 ± 0.0829 m/s²
+[l1 | l=0.853 m] mis_3.csv       | finestre: 64 | T = 1.8685 ± 0.0214 s | g = 9.6450 ± 0.1110 m/s²
+[l1 | l=0.853 m] mis_4.csv       | finestre: 54 | T = 1.8577 ± 0.0161 s | g = 9.7580 ± 0.0853 m/s²
+[l1 | l=0.853 m] mis_5.csv       | finestre: 252 | T = 1.8584 ± 0.0598 s | g = 9.7506 ± 0.3140 m/s²
+[l2 | l=0.880 m] mis_1.csv       | finestre: 26 | T = 1.8858 ± 0.0064 s | g = 9.7687 ± 0.0348 m/s²
+[l2 | l=0.880 m] NewFile2.csv    | finestre: 40 | T = 1.8842 ± 0.0154 s | g = 9.7855 ± 0.0808 m/s²
+[l2 | l=0.880 m] NewFile3.csv    | finestre:  6 | T = 1.8837 ± 0.0037 s | g = 9.7903 ± 0.0221 m/s²
+[l2 | l=0.880 m] NewFile4.csv    | finestre:  4 | T = 1.8850 ± 0.0072 s | g = 9.7773 ± 0.0390 m/s²
+[l2 | l=0.880 m] NewFile6.csv    | finestre:  4 | T = 1.8825 ± 0.0038 s | g = 9.8033 ± 0.0228 m/s²
+[l2 | l=0.880 m] NewFile7.csv    | finestre: 12 | T = 1.8840 ± 0.0052 s | g = 9.7877 ± 0.0292 m/s²
+[l2 | l=0.880 m] NewFile9.csv    | finestre: 20 | T = 1.8844 ± 0.0068 s | g = 9.7831 ± 0.0372 m/s²
+[l3 | l=0.673 m] NewFile1.csv    | finestre:  3 | T = 1.6480 ± nan s | g = 9.7827 ± nan m/s²
+[l3 | l=0.673 m] NewFile10.csv   | finestre:  8 | T = 1.6483 ± 0.0028 s | g = 9.7788 ± 0.0219 m/s²
+[l3 | l=0.673 m] NewFile3.csv    | finestre:  8 | T = 1.6483 ± 0.0028 s | g = 9.7788 ± 0.0219 m/s²
+[l3 | l=0.673 m] NewFile4.csv    | finestre:  6 | T = 1.6488 ± 0.0023 s | g = 9.7738 ± 0.0198 m/s²
+[l3 | l=0.673 m] NewFile5.csv    | finestre: 29 | T = 1.6489 ± 0.0069 s | g = 9.7722 ± 0.0435 m/s²
+[l3 | l=0.673 m] NewFile6.csv    | finestre: 29 | T = 1.6474 ± 0.0072 s | g = 9.7898 ± 0.0452 m/s²
+[l3 | l=0.673 m] NewFile7.csv    | finestre: 73 | T = 1.6472 ± 0.0167 s | g = 9.7924 ± 0.1003 m/s²
+[l3 | l=0.673 m] NewFile8.csv    | finestre: 15 | T = 1.6477 ± 0.0049 s | g = 9.7864 ± 0.0326 m/s²
+[l3 | l=0.673 m] NewFile9.csv    | finestre:  3 | T = 1.6480 ± nan s | g = 9.7827 ± nan m/s²
+
+=== MEDIA PESATA PER LUNGHEZZA ===
+l1 (l = 0.853 m, N = 7): g = 9.7314 ± 0.0109 m/s²
+l2 (l = 0.880 m, N = 7): g = 9.7889 ± 0.0115 m/s²
+l3 (l = 0.673 m, N = 9): g = 9.7785 ± 0.0107 m/s²
+
+Stima combinata totale: g = 9.7657 ± 0.0064 m/s²
