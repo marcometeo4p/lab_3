@@ -71,5 +71,15 @@ funzioni.disegna_confronto_g(
     riepilogo_gruppi=riepilogo_gruppi,
     g_tot=g_tot,
     g_tot_err=g_tot_err,
-    percorso_png=base_dir / "confronto_g_pendolo.png",
-)
+    percorso_png=base_dir / "confronto_g_pendolo.png")
+funzioni.disegna_g_singole(
+    df_ris=df_ris,
+    gruppi=gruppi,
+    riepilogo_gruppi=riepilogo_gruppi,
+    )
+funzioni.disegna_g_medie(
+    gruppi=gruppi,
+    riepilogo_gruppi=riepilogo_gruppi,
+    g_tot=g_tot,
+    g_tot_err=g_tot_err,
+    )

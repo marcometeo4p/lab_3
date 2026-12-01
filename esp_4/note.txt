@@ -1,0 +1,37 @@
+module button_toggle(
+    input clk,
+    input btnC,              // Controlla il nome nel file .xdc (es. btnC, btn, center)
+    output reg [15:0] led
+);
+
+    reg [19:0] debounce_cnt;
+    reg btn_stable;
+    reg btn_prev;
+
+    initial begin
+        debounce_cnt = 0;
+        btn_stable = 1'b0;
+        btn_prev = 1'b0;
+        led = 16'b0000000000000000;   // Tutti i LED spenti all'avvio
+    end
+
+    always @ (posedge clk) begin
+        // 1. Debouncer (~10 ms su clock a 100 MHz per filtrare i rimbalzi meccanici)
+        if (btnC == btn_stable) begin
+            debounce_cnt <= 0; // lo imposta all'inizio a 0 se sono =
+        end else begin
+            debounce_cnt <= debounce_cnt + 1;
+            if (debounce_cnt == 20'd1_000_000) begin // 20 è quanti bit coerente con [19,0]  se ce vuoi mette 1 s devi mette +bit ( 27) perché non centra e overflow
+                btn_stable <= btnC; //superato il conteggio limite 
+                debounce_cnt <= 0;
+            end
+        end
+
+        // 2. Rilevamento fronte di salita (scatta solo al momento della pressione)
+        btn_prev <= btn_stable;
+        if (btn_stable == 1'b1 && btn_prev == 1'b0) begin
+            led[0] <= ~led[0];        // Inverte lo stato del primo LED (0 -> 1, 1 -> 0)
+        end
+    end
+
+endmodule
