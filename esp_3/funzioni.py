@@ -121,8 +121,8 @@ def stampa_e_salva_riepilogo(df_ris: pd.DataFrame, gruppi: list, percorso_txt: P
     g_tot_err = np.sqrt(1.0 / np.sum(w_tot))
     righe_txt.append(f"\nStima combinata totale: g = {g_tot:.4f} ± {g_tot_err:.4f} m/s²")
     righe_txt.append(f"Riferimento: g = {g_pg:.4f} m/s²")
-    righe_txt.append(f"Scarto dalla stima combinata: {g_tot - g_pg:.4f} m/s²")
-    righe_txt.append(rf"Scarto dalla stima combinata: {(g_tot - g_pg)/g_tot_err:.4f}$\sigma$")
+    righe_txt.append(f"Scarto dalla stima combinata: {np.abs(g_tot - g_pg):.4f} m/s²")
+    righe_txt.append(fr"Scarto dalla stima combinata: {np.abs((g_tot - g_pg)/g_tot_err):.4f}$\sigma$")
 
     # Unisce, stampa a schermo e salva su file
     testo_riepilogo = "\n".join(righe_txt)
