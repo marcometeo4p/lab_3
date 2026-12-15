@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[italian]{babel}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{\vspace{-1.5cm}\textbf{Esperienza FPGA: Programmazione Hardware in Verilog}}
+\author{Gioele Antognoni, Marco Paoletti, Giovanni Zugarini}
+\date{05/12/2026}
+
+\begin{document}
+\maketitle
+
+\section*{Obiettivi dell'esperienza}
+\begin{enumerate}
+    \item Configurare un progetto su Vivado per scheda \textit{Digilent Basys 3} (FPGA Xilinx Artix-7) e gestire il file dei vincoli fisici (\texttt{.xdc}).
+    \item Controllare la frequenza di lampeggio di un LED tramite divisione del clock interno da $100\,\mathrm{MHz}$ e selezionarne il comportamento tramite switch.
+    \item Realizzare un contatore binario visibile sui 16 LED della scheda.
+    \item Gestire gli ingressi da pulsante meccanico (toggle di un LED e scorrimento a destra/sinistra) risolvendo i rimbalzi elettrici.
+    \item Automatizzare lo scorrimento dei LED con rimbalzo continuo alle estremità.
+    \item Implementare una calcolatrice binaria a 16 bit con memoria del primo operando e selezione delle quattro operazioni aritmetiche tramite pulsanti.
+    \item Pilotare il display a 7 segmenti per un conteggio esadecimale ciclico ($0 \leftrightarrow 10_{16}$) tramite \textit{multiplexing} temporale (esercizio opzionale).
+\end{enumerate}
+
+\noindent A seguire nel documento saranno riportate le informazioni, a nostro avviso, più importanti per motivare e comprendere le scelte tecniche adottate nel passaggio progressivo da uno script al successivo.
+
+\section{Metodologia}
+
+\subsection{Architettura FPGA, file dei vincoli (\texttt{.xdc}) e lampeggio base (Es. 06)}
+A differenza di un microcontrollore che esegue istruzioni in sequenza, un'FPGA configura fisicamente porte logiche e registri (\textit{LUT} e \textit{Flip-Flop}) che operano in parallelo. La scheda \textit{Basys 3} dispone di un oscillatore interno a $f_{\mathrm{clk}} = 100\,\mathrm{MHz}$ (un ciclo ogni $10\,\mathrm{ns}$).
+
+Il primo ostacolo operativo riguarda il collegamento tra logica e hardware: il codice Verilog descrive solo un circuito astratto, perciò Vivado blocca la generazione del file di configurazione (\textit{bitstream}) con errore \texttt{Unconstrained Logical Port} se non si mappano le porte nel file dei vincoli (\texttt{.xdc}). Agendo senza questa accortezza, i piedini fisici del chip resterebbero liberi o assegnati casualmente, con il rischio di inviare tensioni errate alle periferiche; è quindi indispensabile decommentare nel file \texttt{.xdc} i pin esatti (\texttt{PACKAGE\_PIN}) e lo standard di tensione (\texttt{IOSTANDARD LVCMOS33}) con nomi identici a quelli del modulo Verilog.
+
+Nel primo esercizio (\texttt{blink}), pilotando \texttt{led[0]} con un singolo bit che inverte stato a ogni colpo di clock, il LED commuta a $50\,\mathrm{MHz}$: per la persistenza della retina l'occhio umano non percepisce il lampeggio, ma vede il diodo costantemente acceso a metà luminosità.
+
+\subsection{Divisione di frequenza e controllo tramite switch (Es. 07, 08, 09)}
+Per rendere il lampeggio visibile senza ricorrere a complessi temporizzatori, si sfrutta un registro contatore a più bit (\texttt{counter[32:0]}) incrementato a ogni ciclo di clock. In un contatore binario, il bit di posizione $k$ commuta a frequenza $f_k = f_{\mathrm{clk}} / 2^{k+1}$: prelevando \texttt{counter[25]} si ottiene $100\,\mathrm{MHz}/2^{26} \approx 1.49\,\mathrm{Hz}$, ovvero la divisione singola più vicina ai $2\,\mathrm{Hz}$ richiesti (Es.~07).
+
+Introducendo l'abilitazione tramite il primo switch \texttt{sw[0]} (Es.~08), un errore frequente consiste nel limitarsi a sospendere l'aggiornamento del LED quando lo switch viene abbassato: così facendo il registro mantiene l'ultimo valore assunto, lasciando il LED casualmente acceso o spento. È invece necessario forzare esplicitamente lo spegnimento (\texttt{led[0] <= 1'b0}) nel ramo \texttt{else}.
+
+Per raddoppiare la frequenza di lampeggio all'attivazione di \texttt{sw[0]} (Es.~09), non serve duplicare il contatore: poiché ogni bit verso destra in un contatore binario oscilla esattamente al doppio della frequenza del bit precedente, basta selezionare il bit adiacente \texttt{counter[24]} ($100\,\mathrm{MHz}/2^{25} \approx 2.98\,\mathrm{Hz}$) quando \texttt{sw[0] == 1}.
+
+\subsection{Contatore binario a 16 bit (Es. 10)}
+Estendendo il conteggio all'intera barra dei 16 LED (\texttt{led[15:0]}), l'errore più intuitivo sarebbe assegnare direttamente i primi 16 bit del contatore (\texttt{counter[15:0]}). A $100\,\mathrm{MHz}$, tuttavia, il bit meno significativo oscillerebbe a $50\,\mathrm{MHz}$ e persino il più lento (\texttt{led[15]}) commuterebbe a $\sim 1.5\,\mathrm{kHz}$, rendendo il conteggio indistinguibile all'occhio umano.
+
+La soluzione consiste nel prelevare una finestra di 16 bit nella parte alta del contatore (\texttt{led <= counter[38:23]}): in questo modo \texttt{led[0]} (all'estrema destra, peso $2^0$) scatta a una frequenza visibile di circa $6\,\mathrm{Hz}$, mentre ogni LED successivo verso sinistra (fino a \texttt{led[15]}, peso $2^{15}$) dimezza la propria frequenza, visualizzando direttamente la progressione binaria.
+
+\subsection{Pulsanti meccanici: \textit{debouncing} e rilevamento del fronte (Es. 11)}
+Passando dagli switch ai pulsanti a pressione (\texttt{btnC}) per accendere e spegnere \texttt{led[0]} a ogni tocco, emergono due criticità tipiche dell'interfacciamento tra tempi umani e velocità dell'FPGA:
+\begin{enumerate}
+    \item \textbf{Commutazione continua:} l'FPGA campiona l'ingresso ogni $10\,\mathrm{ns}$, mentre una pressione umana dura decimi di secondo. Scrivere semplicemente \texttt{led[0] <= \textasciitilde led[0]} finché il tasto è alto farebbe invertire il LED milioni di volte, lasciandolo in uno stato imprevedibile al rilascio. Si risolve memorizzando lo stato del ciclo precedente (\texttt{btn\_prev}) e attivando l'inversione solo sul \emph{fronte di salita} (\texttt{btn\_stable \&\& !btn\_prev}), condizione vera per un solo colpo di clock.
+    \item \textbf{Rimbalzo meccanico (\textit{bounce}):} alla pressione, la lamella metallica interna del pulsante rimbalza per alcuni millisecondi generando una raffica di transizioni spurie \texttt{0}/\texttt{1} che verrebbero lette come pressioni multiple. Si inserisce quindi un filtro (\textit{debouncer}) che attende $10\,\mathrm{ms}$ ($10^6$ cicli a $100\,\mathrm{MHz}$) di segnale stabile prima di aggiornare \texttt{btn\_stable}.
+\end{enumerate}
+
+\subsection{Scorrimento manuale e controllo dei bordi (Es. 12)}
+Applicando lo stesso schema di \textit{debouncing} e rilevamento del fronte di salita ai pulsanti laterali (\texttt{btnL} e \texttt{btnR}), lo spostamento di un singolo LED acceso si riduce agli operatori di scorrimento bit a bit (\texttt{led << 1} verso sinistra e \texttt{led >> 1} verso destra).
+
+L'accorgimento critico riguarda le condizioni al contorno: se si esegue uno scorrimento quando il bit attivo si trova già all'estremità sinistra (\texttt{led[15]}) o destra (\texttt{led[0]}), l'unico bit alto viene espulso dal registro a 16 bit, spegnendo definitivamente tutti i LED (\texttt{16'b0}). L'aggiunta di controlli espliciti sui valori limite (\texttt{16'b1000...0} e \texttt{16'b000...1}) blocca lo scorrimento ai bordi ed evita la perdita dello stato.
+
+\subsection{Scorrimento automatico e inversione fluida (Es. 13)}
+Sostituendo i pulsanti con un temporizzatore interno da $\sim 60\,\mathrm{ms}$ ($6\times 10^6$ cicli di clock) e un bit di stato per la direzione (\texttt{dir}), il LED scorre autonomamente avanti e indietro lungo la barra.
+
+Un dettaglio non ovvio riguarda il momento dell'inversione di marcia: se si inverte \texttt{dir} solo \emph{dopo} aver raggiunto l'ultimo LED, la luce rimane ferma sulla posizione estrema per due intervalli consecutivi, producendo una pausa visibile ai bordi. Controllando invece la \emph{penultima} posizione (\texttt{16'b0100...0} e \texttt{16'b000...10}) durante il passo di avanzamento, la direzione si inverte nell'istante esatto in cui il LED tocca l'estremità, garantendo un rimbalzo continuo e simmetrico.
+
+\subsection{Calcolatrice binaria a 16 bit (Es. 14)}
+Per realizzare la calcolatrice si utilizza un registro interno da 16 Flip-Flop (\texttt{num1}) che memorizza il valore impostato sugli switch alla pressione di \texttt{btnC}; successivamente si imposta il secondo operando sugli switch e si preme uno dei quattro pulsanti direzionali (\texttt{btnU}, \texttt{btnD}, \texttt{btnL}, \texttt{btnR}) per visualizzare sui LED $+$, $-$, $\times$ o $/$.
+
+Dal punto di vista hardware emergono tre aspetti rilevanti:
+\begin{itemize}
+    \item \textbf{Assenza del debouncer:} a differenza del toggle o dello scorrimento, qui ogni pulsante comanda un'assegnazione idempotente (\texttt{num1 <= sw} oppure \texttt{led <= num1 + sw}). Eventuali rimbalzi meccanici riscrivono identicamente lo stesso risultato senza alterarlo.
+    \item \textbf{Parallelismo reale:} Vivado sintetizza contemporaneamente i circuiti aritmetici (sommatori in LUT e moltiplicatore sui blocchi DSP dedicati) e usa i pulsanti come selettori (\textit{multiplexer}) verso i LED.
+    \item \textbf{Limiti numerici:} è indispensabile proteggere la divisione per zero (\texttt{sw == 0}, segnalata accendendo tutti i 16 LED). Inoltre, operare su interi senza segno a 16 bit comporta il troncamento del resto nelle divisioni ($7/2 = 3$), l'\textit{overflow} oltre $65\,535$ (perdita dei bit più significativi) e il \textit{wrap-around} in complemento a due nelle sottrazioni negative ($a < b$, che accende quasi tutti i LED).
+\end{itemize}
+
+\subsection{Display a 7 segmenti e \textit{multiplexing} temporale (Es. 15 — Opzionale)}
+Il conteggio esadecimale da \texttt{0} a \texttt{10} ($16_{10}$) e ritorno a intervalli di $0.5\,\mathrm{s}$ ($50\times 10^6$ cicli) richiede l'uso simultaneo di due cifre del display a 7 segmenti e coinvolge tre accorgimenti hardware specifici:
+\begin{enumerate}
+    \item \textbf{\textit{Multiplexing} temporale:} sulla \textit{Basys 3} tutte e quattro le cifre condividono gli stessi 7 fili dei segmenti (\texttt{seg[6:0]}) per risparmiare piedini. Pilotarle insieme in modo statico mostrerebbe la stessa cifra su entrambi i display; alternando invece l'accensione dei due anodi (\texttt{an[0]} e \texttt{an[1]}) a circa $190\,\mathrm{Hz}$ (ogni $\sim 2.6\,\mathrm{ms}$) e aggiornando sincronamente \texttt{seg} con le unità (\texttt{count[3:0]}) o la decina esadecimale (\texttt{count[4]}), la persistenza visiva fa apparire le due cifre accese contemporaneamente.
+    \item \textbf{Logica attiva bassa:} sia i catodi dei segmenti (\texttt{seg}) sia gli anodi delle cifre (\texttt{an}) si attivano con livello logico \texttt{0}; gli anodi inutilizzati (\texttt{an[3:2]}) vanno quindi mantenuti a \texttt{1}.
+    \item \textbf{Leggibilità esadecimale:} nella decodifica \texttt{case}, le cifre esadecimali \texttt{B} e \texttt{D} sono rappresentate in minuscolo (\texttt{b} e \texttt{d}), poiché le rispettive maiuscole accenderebbero gli stessi identici segmenti dei numeri \texttt{8} e \texttt{0}, risultando indistinguibili.
+\end{enumerate}
+
+\section{Conclusioni}
+L'esperienza ha permesso di acquisire padronanza nella descrizione hardware in Verilog su FPGA \textit{Basys 3}, evidenziando la differenza sostanziale tra esecuzione sequenziale software e sintesi di circuiti paralleli. Attraverso il raffinamento progressivo dei moduli sono state risolte le principali problematiche reali di interfacciamento con l'hardware: la mappatura dei vincoli elettrici nel file \texttt{.xdc}, la divisione del clock da $100\,\mathrm{MHz}$ tramite registri contatori, il filtraggio dei rimbalzi meccanici dei pulsanti associato al rilevamento del fronte di salita, la prevenzione degli sforamenti nei registri a scorrimento e nelle operazioni aritmetiche, fino al pilotaggio in \textit{multiplexing} del display a 7 segmenti.
+
+\end{document}
