@@ -11,14 +11,16 @@ name = ["dati/data1.txt","dati/data2.txt","dati/data3.txt"]
 # name = "dati/data3.txt"
 
 samplerate = 44100
-for i,n in enumerate(name):
-    with open("./" + n, "r") as data:
-        datax = []
-        datay = []
-        for line in data:
-            p = line.split()
-            datax.append(float(p[0]))
-            datay.append(float(p[1]))
+for i, n in enumerate(name):
+  with open(n, "r") as data:
+    datax = []
+    datay = []
+    for line in data:
+      if line.strip():  # Evita errori su eventuali righe vuote
+        p = line.split()
+        datax.append(float(p[0]))
+        datay.append(float(p[1]))
+
 
     # Convertiamo in array NumPy per facilitare i calcoli successivi
     times = np.array(datax)

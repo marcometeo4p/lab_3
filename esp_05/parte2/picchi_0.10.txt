@@ -1,0 +1,185 @@
+File: parte2/dati/diapason.wav | Samplerate: 44100 Hz | Campioni: 75600
+ ==============================================================
+Indice: 189 | Frequenza: 110.25 Hz | Potenza: 9.95e+06--> Nota: La2
+Indice: 1509 | Frequenza: 880.25 Hz | Potenza: 1.46e+06--> Nota: La5
+
+
+File: parte2/dati/pulita_semplice.wav | Samplerate: 44100 Hz | Campioni: 92610
+ ==============================================================
+Indice: 1390 | Frequenza: 661.90 Hz | Potenza: 5.78e+06--> Nota: Mi5
+Indice: 1159 | Frequenza: 551.90 Hz | Potenza: 4.64e+06--> Nota: Do#5
+Indice: 692 | Frequenza: 329.52 Hz | Potenza: 4.12e+06--> Nota: Mi4
+Indice: 1623 | Frequenza: 772.86 Hz | Potenza: 3.64e+06--> Nota: Sol5
+Indice: 925 | Frequenza: 440.48 Hz | Potenza: 2.69e+06--> Nota: La4
+Indice: 1857 | Frequenza: 884.29 Hz | Potenza: 2.62e+06--> Nota: La5
+Indice: 462 | Frequenza: 220.00 Hz | Potenza: 1.61e+06--> Nota: La3
+
+
+File: parte2/dati/pulita_media.wav | Samplerate: 44100 Hz | Campioni: 113190
+ ==============================================================
+Indice: 1282 | Frequenza: 499.48 Hz | Potenza: 8.31e+06--> Nota: Si4
+Indice: 851 | Frequenza: 331.56 Hz | Potenza: 3.96e+06--> Nota: Mi4
+Indice: 569 | Frequenza: 221.69 Hz | Potenza: 3.70e+06--> Nota: La3
+Indice: 1144 | Frequenza: 445.71 Hz | Potenza: 2.39e+06--> Nota: La4
+Indice: 1713 | Frequenza: 667.40 Hz | Potenza: 2.29e+06--> Nota: Mi5
+Indice: 1431 | Frequenza: 557.53 Hz | Potenza: 1.99e+06--> Nota: Do#5
+
+
+File: parte2/dati/pulita_difficile.wav | Samplerate: 44100 Hz | Campioni: 147735
+ ==============================================================
+Indice: 1107 | Frequenza: 330.45 Hz | Potenza: 2.35e+06--> Nota: Mi4
+Indice: 4649 | Frequenza: 1387.76 Hz | Potenza: 2.01e+06--> Nota: Fa6
+Indice: 3726 | Frequenza: 1112.24 Hz | Potenza: 1.75e+06--> Nota: Do#6
+Indice: 827 | Frequenza: 246.87 Hz | Potenza: 1.38e+06--> Nota: Si3
+Indice: 2233 | Frequenza: 666.57 Hz | Potenza: 1.26e+06--> Nota: Mi5
+Indice: 733 | Frequenza: 218.81 Hz | Potenza: 1.16e+06--> Nota: La3
+Indice: 1487 | Frequenza: 443.88 Hz | Potenza: 9.45e+05--> Nota: La4
+Indice: 2979 | Frequenza: 889.25 Hz | Potenza: 8.92e+05--> Nota: La5
+Indice: 1660 | Frequenza: 495.52 Hz | Potenza: 6.04e+05--> Nota: Si4
+Indice: 5580 | Frequenza: 1665.67 Hz | Potenza: 5.71e+05--> Nota: Sol#6
+Indice: 4475 | Frequenza: 1335.82 Hz | Potenza: 5.19e+05--> Nota: Mi6
+Indice: 5226 | Frequenza: 1560.00 Hz | Potenza: 4.65e+05--> Nota: Sol6
+Indice: 6514 | Frequenza: 1944.48 Hz | Potenza: 4.30e+05--> Nota: Si6
+Indice: 367 | Frequenza: 109.55 Hz | Potenza: 4.24e+05--> Nota: La2
+Indice: 1466 | Frequenza: 437.61 Hz | Potenza: 3.21e+05--> Nota: La4
+Indice: 1840 | Frequenza: 549.25 Hz | Potenza: 2.67e+05--> Nota: Do#5
+Indice: 2789 | Frequenza: 832.54 Hz | Potenza: 2.65e+05--> Nota: Sol#5
+Indice: 1385 | Frequenza: 413.43 Hz | Potenza: 2.58e+05--> Nota: Sol#4
+
+
+File: parte2/dati/distorta.wav | Samplerate: 44100 Hz | Campioni: 330750
+ ==============================================================
+Indice: 2471 | Frequenza: 329.47 Hz | Potenza: 1.50e+08--> Nota: Mi4
+Indice: 4139 | Frequenza: 551.87 Hz | Potenza: 1.16e+08--> Nota: Do#5
+Indice: 1652 | Frequenza: 220.27 Hz | Potenza: 9.61e+07--> Nota: La3
+Indice: 4967 | Frequenza: 662.27 Hz | Potenza: 7.05e+07--> Nota: Mi5
+Indice: 3306 | Frequenza: 440.80 Hz | Potenza: 5.30e+07--> Nota: La4
+Indice: 824 | Frequenza: 109.87 Hz | Potenza: 2.18e+07--> Nota: La2
+Indice: 802 | Frequenza: 106.93 Hz | Potenza: 1.89e+07--> Nota: La2
+Indice: 11576 | Frequenza: 1543.47 Hz | Potenza: 1.78e+07--> Nota: Sol6
+Indice: 5797 | Frequenza: 772.93 Hz | Potenza: 1.52e+07--> Nota: Sol5
+
+
+File: parte2/dati/pulita_pezzo.wav | Samplerate: 44100 Hz | Campioni: 703395
+ ==============================================================
+Indice: 25069 | Frequenza: 1571.72 Hz | Potenza: 4.60e+06--> Nota: Sol6
+Indice: 31508 | Frequenza: 1975.42 Hz | Potenza: 4.06e+06--> Nota: Si6
+Indice: 23602 | Frequenza: 1479.75 Hz | Potenza: 3.30e+06--> Nota: Fa#6
+Indice: 21893 | Frequenza: 1372.60 Hz | Potenza: 3.29e+06--> Nota: Fa6
+Indice: 27575 | Frequenza: 1728.84 Hz | Potenza: 3.26e+06--> Nota: La6
+Indice: 24945 | Frequenza: 1563.95 Hz | Potenza: 3.15e+06--> Nota: Sol6
+Indice: 23626 | Frequenza: 1481.25 Hz | Potenza: 2.84e+06--> Nota: Fa#6
+Indice: 9358 | Frequenza: 586.71 Hz | Potenza: 2.82e+06--> Nota: Re5
+
+
+File: parte2/dati/distorta_pezzo.wav | Samplerate: 44100 Hz | Campioni: 626220
+ ==============================================================
+Indice: 5013 | Frequenza: 353.03 Hz | Potenza: 1.01e+08--> Nota: Fa4
+Indice: 6706 | Frequenza: 472.25 Hz | Potenza: 3.57e+07--> Nota: La#4
+Indice: 4023 | Frequenza: 283.31 Hz | Potenza: 3.19e+07--> Nota: Do#4
+Indice: 3998 | Frequenza: 281.55 Hz | Potenza: 2.74e+07--> Nota: Do#4
+Indice: 3350 | Frequenza: 235.92 Hz | Potenza: 1.77e+07--> Nota: La#3
+Indice: 2025 | Frequenza: 142.61 Hz | Potenza: 1.74e+07--> Nota: Do#3
+Indice: 1679 | Frequenza: 118.24 Hz | Potenza: 1.69e+07--> Nota: La#2
+Indice: 1648 | Frequenza: 116.06 Hz | Potenza: 1.59e+07--> Nota: La#2
+Indice: 5034 | Frequenza: 354.51 Hz | Potenza: 1.59e+07--> Nota: Fa4
+Indice: 3372 | Frequenza: 237.46 Hz | Potenza: 1.49e+07--> Nota: La#3
+Indice: 6758 | Frequenza: 475.92 Hz | Potenza: 1.42e+07--> Nota: La#4
+Indice: 5064 | Frequenza: 356.62 Hz | Potenza: 1.16e+07--> Nota: Fa4
+
+========================================================================================================
+
+File: parte2/dati/primo.wav | Samplerate: 44100 Hz | Campioni: 2869156
+ ==============================================================
+Indice: 9586 | Frequenza: 147.34 Hz | Potenza: 1.50e+08--> Nota: Re3
+Indice: 5314 | Frequenza: 81.68 Hz | Potenza: 9.90e+07--> Nota: Mi2
+Indice: 6382 | Frequenza: 98.09 Hz | Potenza: 9.18e+07--> Nota: Sol2
+Indice: 10693 | Frequenza: 164.36 Hz | Potenza: 7.48e+07--> Nota: Mi3
+Indice: 5346 | Frequenza: 82.17 Hz | Potenza: 6.95e+07--> Nota: Mi2
+Indice: 6405 | Frequenza: 98.45 Hz | Potenza: 6.94e+07--> Nota: Sol2
+Indice: 8592 | Frequenza: 132.06 Hz | Potenza: 6.06e+07--> Nota: Do3
+Indice: 6349 | Frequenza: 97.59 Hz | Potenza: 5.93e+07--> Nota: Sol2
+Indice: 8021 | Frequenza: 123.29 Hz | Potenza: 5.69e+07--> Nota: Si2
+Indice: 9565 | Frequenza: 147.02 Hz | Potenza: 5.46e+07--> Nota: Re3
+Indice: 9519 | Frequenza: 146.31 Hz | Potenza: 5.17e+07--> Nota: Re3
+Indice: 6016 | Frequenza: 92.47 Hz | Potenza: 3.98e+07--> Nota: Fa#2
+Indice: 8042 | Frequenza: 123.61 Hz | Potenza: 3.94e+07--> Nota: Si2
+Indice: 8625 | Frequenza: 132.57 Hz | Potenza: 3.84e+07--> Nota: Do3
+Indice: 5292 | Frequenza: 81.34 Hz | Potenza: 3.40e+07--> Nota: Mi2
+Indice: 6051 | Frequenza: 93.01 Hz | Potenza: 3.35e+07--> Nota: Fa#2
+Indice: 6324 | Frequenza: 97.20 Hz | Potenza: 3.33e+07--> Nota: Sol2
+Indice: 9077 | Frequenza: 139.52 Hz | Potenza: 3.31e+07--> Nota: Do#3
+Indice: 8000 | Frequenza: 122.96 Hz | Potenza: 3.18e+07--> Nota: Si2
+Indice: 12788 | Frequenza: 196.56 Hz | Potenza: 3.14e+07--> Nota: Sol3
+Indice: 6460 | Frequenza: 99.29 Hz | Potenza: 3.04e+07--> Nota: Sol2
+Indice: 12886 | Frequenza: 198.06 Hz | Potenza: 3.00e+07--> Nota: Sol3
+Indice: 6073 | Frequenza: 93.34 Hz | Potenza: 2.96e+07--> Nota: Fa#2
+Indice: 9015 | Frequenza: 138.56 Hz | Potenza: 2.56e+07--> Nota: Do#3
+Indice: 6437 | Frequenza: 98.94 Hz | Potenza: 2.42e+07--> Nota: Sol2
+Indice: 8987 | Frequenza: 138.13 Hz | Potenza: 2.39e+07--> Nota: Do#3
+Indice: 9609 | Frequenza: 147.69 Hz | Potenza: 2.34e+07--> Nota: Re3
+Indice: 9642 | Frequenza: 148.20 Hz | Potenza: 2.32e+07--> Nota: Re3
+Indice: 6263 | Frequenza: 96.26 Hz | Potenza: 2.32e+07--> Nota: Sol2
+Indice: 9699 | Frequenza: 149.08 Hz | Potenza: 2.25e+07--> Nota: Re3
+Indice: 9677 | Frequenza: 148.74 Hz | Potenza: 2.18e+07--> Nota: Re3
+Indice: 12841 | Frequenza: 197.37 Hz | Potenza: 2.15e+07--> Nota: Sol3
+Indice: 10743 | Frequenza: 165.12 Hz | Potenza: 2.14e+07--> Nota: Mi3
+Indice: 7971 | Frequenza: 122.52 Hz | Potenza: 2.10e+07--> Nota: Si2
+Indice: 8552 | Frequenza: 131.45 Hz | Potenza: 2.05e+07--> Nota: Do3
+Indice: 8070 | Frequenza: 124.04 Hz | Potenza: 1.96e+07--> Nota: Si2
+Indice: 10622 | Frequenza: 163.26 Hz | Potenza: 1.94e+07--> Nota: Mi3
+Indice: 10673 | Frequenza: 164.05 Hz | Potenza: 1.93e+07--> Nota: Mi3
+Indice: 9541 | Frequenza: 146.65 Hz | Potenza: 1.89e+07--> Nota: Re3
+Indice: 9115 | Frequenza: 140.10 Hz | Potenza: 1.81e+07--> Nota: Do#3
+Indice: 8572 | Frequenza: 131.75 Hz | Potenza: 1.80e+07--> Nota: Do3
+Indice: 10723 | Frequenza: 164.82 Hz | Potenza: 1.76e+07--> Nota: Mi3
+Indice: 5996 | Frequenza: 92.16 Hz | Potenza: 1.74e+07--> Nota: Fa#2
+Indice: 6485 | Frequenza: 99.68 Hz | Potenza: 1.74e+07--> Nota: Sol2
+Indice: 9471 | Frequenza: 145.57 Hz | Potenza: 1.66e+07--> Nota: Re3
+Indice: 6526 | Frequenza: 100.31 Hz | Potenza: 1.55e+07--> Nota: Sol2
+Indice: 6299 | Frequenza: 96.82 Hz | Potenza: 1.54e+07--> Nota: Sol2
+
+
+File: parte2/dati/secondo.wav | Samplerate: 44100 Hz | Campioni: 1190700
+ ==============================================================
+Indice: 2834 | Frequenza: 104.96 Hz | Potenza: 7.81e+07--> Nota: Sol#2
+Indice: 3787 | Frequenza: 140.26 Hz | Potenza: 4.84e+07--> Nota: Do#3
+Indice: 3564 | Frequenza: 132.00 Hz | Potenza: 4.18e+07--> Nota: Do3
+Indice: 3169 | Frequenza: 117.37 Hz | Potenza: 3.82e+07--> Nota: La#2
+Indice: 2350 | Frequenza: 87.04 Hz | Potenza: 3.81e+07--> Nota: Fa2
+Indice: 2374 | Frequenza: 87.93 Hz | Potenza: 3.48e+07--> Nota: Fa2
+Indice: 3540 | Frequenza: 131.11 Hz | Potenza: 3.28e+07--> Nota: Do3
+Indice: 4261 | Frequenza: 157.81 Hz | Potenza: 2.87e+07--> Nota: Re#3
+Indice: 3767 | Frequenza: 139.52 Hz | Potenza: 2.64e+07--> Nota: Do#3
+Indice: 4701 | Frequenza: 174.11 Hz | Potenza: 2.55e+07--> Nota: Fa3
+Indice: 4746 | Frequenza: 175.78 Hz | Potenza: 2.54e+07--> Nota: Fa3
+Indice: 2807 | Frequenza: 103.96 Hz | Potenza: 1.97e+07--> Nota: Sol#2
+Indice: 4219 | Frequenza: 156.26 Hz | Potenza: 1.90e+07--> Nota: Re#3
+Indice: 3503 | Frequenza: 129.74 Hz | Potenza: 1.84e+07--> Nota: Do3
+Indice: 2854 | Frequenza: 105.70 Hz | Potenza: 1.77e+07--> Nota: Sol#2
+Indice: 5635 | Frequenza: 208.70 Hz | Potenza: 1.77e+07--> Nota: Sol#3
+Indice: 2394 | Frequenza: 88.67 Hz | Potenza: 1.63e+07--> Nota: Fa2
+Indice: 2226 | Frequenza: 82.44 Hz | Potenza: 1.59e+07--> Nota: Mi2
+Indice: 3744 | Frequenza: 138.67 Hz | Potenza: 1.49e+07--> Nota: Do#3
+Indice: 3718 | Frequenza: 137.70 Hz | Potenza: 1.40e+07--> Nota: Do#3
+Indice: 4240 | Frequenza: 157.04 Hz | Potenza: 1.32e+07--> Nota: Re#3
+Indice: 3588 | Frequenza: 132.89 Hz | Potenza: 1.27e+07--> Nota: Do3
+Indice: 4770 | Frequenza: 176.67 Hz | Potenza: 1.24e+07--> Nota: Fa3
+Indice: 2771 | Frequenza: 102.63 Hz | Potenza: 1.21e+07--> Nota: Sol#2
+Indice: 2330 | Frequenza: 86.30 Hz | Potenza: 1.17e+07--> Nota: Fa2
+Indice: 3471 | Frequenza: 128.56 Hz | Potenza: 1.12e+07--> Nota: Do3
+Indice: 3814 | Frequenza: 141.26 Hz | Potenza: 1.12e+07--> Nota: Do#3
+Indice: 3218 | Frequenza: 119.19 Hz | Potenza: 1.09e+07--> Nota: La#2
+Indice: 3195 | Frequenza: 118.33 Hz | Potenza: 1.09e+07--> Nota: La#2
+Indice: 4806 | Frequenza: 178.00 Hz | Potenza: 1.07e+07--> Nota: Fa3
+Indice: 5679 | Frequenza: 210.33 Hz | Potenza: 1.05e+07--> Nota: Sol#3
+Indice: 3614 | Frequenza: 133.85 Hz | Potenza: 9.53e+06--> Nota: Do3
+Indice: 3149 | Frequenza: 116.63 Hz | Potenza: 9.39e+06--> Nota: La#2
+Indice: 2252 | Frequenza: 83.41 Hz | Potenza: 9.11e+06--> Nota: Mi2
+Indice: 3346 | Frequenza: 123.93 Hz | Potenza: 9.10e+06--> Nota: Si2
+Indice: 4829 | Frequenza: 178.85 Hz | Potenza: 8.73e+06--> Nota: Fa3
+Indice: 2730 | Frequenza: 101.11 Hz | Potenza: 8.66e+06--> Nota: Sol#2
+Indice: 4184 | Frequenza: 154.96 Hz | Potenza: 8.47e+06--> Nota: Re#3
+Indice: 2303 | Frequenza: 85.30 Hz | Potenza: 8.11e+06--> Nota: Fa2
+Indice: 4725 | Frequenza: 175.00 Hz | Potenza: 7.89e+06--> Nota: Fa3
+Indice: 4288 | Frequenza: 158.81 Hz | Potenza: 7.88e+06--> Nota: Re#3
